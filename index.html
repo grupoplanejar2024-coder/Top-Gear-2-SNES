@@ -114,6 +114,17 @@
             z-index: 99999; background: #000; overflow: hidden;
         }
         #game { width: 100%; height: 100%; }
+
+        /* Oculta overlays de carregamento internos do EmulatorJS (sem esconder o canvas do jogo) */
+        #game-container .ejs_loading_text,
+        #game-container .ejs_loader_text,
+        #game-container .ejs_progress_bar,
+        #game-container .ejs_loader_bar,
+        #game-container [class*="load"]:not(canvas):not(#game):not(#game-container) {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
     </style>
 </head>
 <body>
