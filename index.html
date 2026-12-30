@@ -6,241 +6,244 @@
     <title>Top Gear 2 - Kubo Touch</title>
 
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
         body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100%;
-            background-color: #121212;
-            color: #fff;
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            margin: 0; padding: 0; width: 100%; min-height: 100%;
+            background-color: #121212; color: #fff; font-family: Arial, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             overflow-x: hidden;
         }
-
         header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            padding: 15px;
-            background: #1e1e1e;
-            z-index: 5;
+            position: absolute; top: 0; left: 0; width: 100%;
+            text-align: center; padding: 15px; background: #1e1e1e; z-index: 5;
         }
-
         .badge {
-            background: #333333;
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 14px;
-            border: 1px solid #555;
+            background: #333333; color: #fff; padding: 4px 12px;
+            border-radius: 20px; font-weight: bold; font-size: 14px; border: 1px solid #555;
         }
-
         #game-card {
-            width: 100%;
-            max-width: 460px;
-            margin: 80px 20px 20px 20px;
-            background: #1e1e1e;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-            perspective: 1000px;
+            width: 100%; max-width: 460px; margin: 80px 20px 20px 20px;
+            background: #1e1e1e; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7); perspective: 1000px;
         }
-
-        /* Cartucho 3D Super Nintendo (Modelo USA) */
         .cartridge-wrapper {
-            width: 100%;
-            padding: 24px 14px 16px 14px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transform-style: preserve-3d;
-            transition: transform 0.12s ease-out;
-            cursor: pointer;
+            width: 100%; padding: 24px 14px 16px 14px;
+            display: flex; justify-content: center; align-items: center;
+            transform-style: preserve-3d; transition: transform 0.12s ease-out; cursor: pointer;
         }
-
         .snes-cart {
-            width: 320px;
-            height: 214px;
-            position: relative;
-            transform: translateZ(20px);
-            filter: drop-shadow(0 16px 22px rgba(0,0,0,0.8));
+            width: 320px; height: 214px; position: relative;
+            transform: translateZ(20px); filter: drop-shadow(0 16px 22px rgba(0,0,0,0.8));
             user-select: none;
         }
-
-        /* Abas laterais inferiores */
         .snes-wing {
-            position: absolute;
-            top: 22px;
-            width: 34px;
-            height: 192px;
+            position: absolute; top: 22px; width: 34px; height: 192px;
             background: linear-gradient(180deg, #9fa3ad 0%, #868a94 55%, #757983 100%);
-            border-top: 2px solid #bec2cc;
-            border-bottom: 2px solid #4c4f57;
-            z-index: 1;
+            border-top: 2px solid #bec2cc; border-bottom: 2px solid #4c4f57; z-index: 1;
         }
-
-        .snes-wing.left {
-            left: 0;
-            border-left: 2px solid #c2c6d0;
-            border-radius: 4px 0 0 4px;
-        }
-
-        .snes-wing.right {
-            right: 0;
-            border-right: 2px solid #585b63;
-            border-radius: 0 4px 4px 0;
-        }
-
+        .snes-wing.left { left: 0; border-left: 2px solid #c2c6d0; border-radius: 4px 0 0 4px; }
+        .snes-wing.right { right: 0; border-right: 2px solid #585b63; border-radius: 0 4px 4px 0; }
         .snes-wing-ribs {
-            position: absolute;
-            top: 26px;
-            left: 0;
-            right: 0;
-            height: 128px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            position: absolute; top: 26px; left: 0; right: 0; height: 128px;
+            display: flex; flex-direction: column; justify-content: space-between;
         }
-
         .snes-wing-ribs span {
-            display: block;
-            width: 100%;
-            height: 14px;
-            background: linear-gradient(
-                180deg,
-                #555860 0px,
-                #686c75 3px,
-                #8f939d 7px,
-                #adb1bb 12px,
-                #7b7f89 14px
-            );
+            display: block; width: 100%; height: 14px;
+            background: linear-gradient(180deg, #555860 0px, #686c75 3px, #8f939d 7px, #adb1bb 12px, #7b7f89 14px);
             box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
         }
-
-        /* Parafusos inferiores */
         .snes-screw {
-            position: absolute;
-            bottom: 10px;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
+            position: absolute; bottom: 10px; width: 11px; height: 11px; border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #c5c8cf 0%, #7d8088 55%, #474a50 100%);
             border: 1px solid #45484e;
-            box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 1px 1px rgba(0,0,0,0.45);
         }
-
-        .snes-wing.left .snes-screw {
-            left: 9px;
-        }
-
-        .snes-wing.right .snes-screw {
-            right: 9px;
-        }
-
+        .snes-wing.left .snes-screw { left: 9px; }
+        .snes-wing.right .snes-screw { right: 9px; }
         .snes-screw::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 6px;
-            height: 1.5px;
-            background: #3a3d42;
-            transform: translate(-50%, -50%) rotate(28deg);
+            content: ""; position: absolute; top: 50%; left: 50%; width: 6px; height: 1.5px;
+            background: #3a3d42; transform: translate(-50%, -50%) rotate(28deg);
         }
-
-        /* Corpo central elevado */
         .snes-center-body {
-            position: absolute;
-            top: 0;
-            left: 32px;
-            right: 32px;
-            height: 214px;
+            position: absolute; top: 0; left: 32px; right: 32px; height: 214px;
             background: linear-gradient(180deg, #a6aab4 0%, #8c909a 48%, #7b7f89 100%);
-            border-top: 2px solid #c6cad4;
-            border-left: 2px solid #b5b9c3;
-            border-right: 2px solid #5c5f67;
-            border-bottom: 2px solid #4b4e56;
-            border-radius: 8px 8px 3px 3px;
-            z-index: 2;
-            box-shadow:
-                inset 0 2px 3px rgba(255,255,255,0.28),
-                inset -3px 0 5px rgba(0,0,0,0.25);
+            border-top: 2px solid #c6cad4; border-left: 2px solid #b5b9c3;
+            border-right: 2px solid #5c5f67; border-bottom: 2px solid #4b4e56;
+            border-radius: 8px 8px 3px 3px; z-index: 2;
         }
-
-        /* Etiqueta no topo do bloco central */
         .snes-label-box {
-            position: relative;
-            width: 226px;
-            height: 114px;
-            margin: 6px auto 0 auto;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #090909;
-            border: 1px solid #4c4f57;
-            box-shadow:
-                0 2px 4px rgba(0,0,0,0.45),
-                inset 0 0 0 1px rgba(255,255,255,0.18);
+            position: relative; width: 226px; height: 114px; margin: 6px auto 0 auto;
+            border-radius: 8px; overflow: hidden; background: #090909; border: 1px solid #4c4f57;
         }
-
         .snes-label-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            filter: contrast(1.04) saturate(1.06);
+            width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
         }
-
-        .snes-label-box::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255,255,255,0.24),
-                transparent
-            );
-            transform: skewX(-25deg);
-            transition: left 0.6s ease;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .snes-cart:hover .snes-label-box::after {
-            left: 160%;
-        }
-
-        /* Rebaixo inferior com aba central */
         .snes-bottom-recess {
-            position: relative;
-            width: 184px;
-            height: 82px;
-            margin: 8px auto 0 auto;
-            border-radius: 5px;
+            position: relative; width: 184px; height: 82px; margin: 8px auto 0 auto; border-radius: 5px;
             background: linear-gradient(180deg, #747882 0%, #868a94 100%);
-            border-top: 2px solid #595c64;
-            border-left: 2px solid #5f626a;
-            border-right: 1px solid #9ea2ac;
-            border-bottom: 1px solid #a8acb6;
-            box-shadow:
-                inset 0 3px 6px rgba(25,27,32,0.45),
-                0 1px 0 rgba(255,255,255,0.25);
+            border-top: 2px solid #595c64; border-left: 2px solid #5f626a;
+        }
+        .snes-center-tab {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 72px; height: 44px; background: linear-gradient(180deg, #90949e 0%, #7d818b 100%);
+            border-left: 1px solid #5a5d65; border-right: 1px solid #5a5d65;
+        }
+        .content { padding: 20px; }
+        h1 { margin: 0 0 10px 0; font-size: 22px; color: #ff6b4a; }
+        .meta-info { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; font-size: 13px; color: #aaa; }
+        .description { font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 15px; }
+        .details { font-size: 13px; color: #bbb; margin-bottom: 20px; }
+        .details ul { padding-left: 20px; margin: 0; }
+        .btn-play {
+            display: block; width: 100%; padding: 16px; background: #c0392b; color: #fff;
+            border: 1px solid #e74c3c; border-radius: 8px; font-weight: bold; font-size: 18px;
+            cursor: pointer; text-align: center;
+        }
+        #game-container {
+            display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+            z-index: 99999; background: #000; overflow: hidden;
+        }
+        #status-bar {
+            position: fixed; top: 12px; left: 12px; right: 12px; z-index: 100000;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 8px 12px; border-radius: 8px; background: rgba(20, 20, 20, 0.88);
+            border: 1px solid #444; font-size: 13px;
+        }
+        #btn-back {
+            background: #333; color: #fff; border: 1px solid #666;
+            border-radius: 6px; padding: 6px 10px; cursor: pointer; font-weight: bold;
+        }
+        #game { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <header id="header-bar"><span class="badge">KUBO TOUCH</span></header>
+
+    <div id="game-card">
+        <div class="cartridge-wrapper" id="cartridge3d">
+            <div class="snes-cart">
+                <div class="snes-wing left">
+                    <div class="snes-wing-ribs"><span></span><span></span><span></span><span></span></div>
+                    <div class="snes-screw"></div>
+                </div>
+                <div class="snes-wing right">
+                    <div class="snes-wing-ribs"><span></span><span></span><span></span><span></span></div>
+                    <div class="snes-screw"></div>
+                </div>
+                <div class="snes-center-body">
+                    <div class="snes-label-box"><img id="cover-img" alt="Capa Top Gear 2"></div>
+                    <div class="snes-bottom-recess"><div class="snes-center-tab"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <h1>Top Gear 2</h1>
+            <div class="meta-info">
+                <span>1-2 Jogadores</span>
+                <span>Super Nintendo</span>
+                <span>Turbo &amp; Upgrades</span>
+            </div>
+            <p class="description">
+                Acelera por circuitos internacionais sob chuva, neblina e noite, com melhorias de motor, câmbio, pneus e nitro no clássico de corrida do Super Nintendo.
+            </p>
+            <div class="details"><ul><li><strong>Género:</strong> Corrida</li></ul></div>
+            <button id="play-btn" class="btn-play">JOGAR AGORA</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="status-bar">
+            <span id="status-text">Carregando EmulatorJS...</span>
+            <button id="btn-back" type="button">Voltar</button>
+        </div>
+        <div id="game"></div>
+    </div>
+
+    <script>
+        const COVER_FILE = 'topgear2.png';
+        const ROM_FILE = 'Top Gear 2 (USA).sfc';
+        document.getElementById('cover-img').src = new URL(COVER_FILE, window.location.href).href;
+
+        const card = document.getElementById('game-card');
+        const cartridge = document.getElementById('cartridge3d');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const rotateX = (-(e.clientY - rect.top - rect.height / 2) / 14).toFixed(2);
+            const rotateY = ((e.clientX - rect.left - rect.width / 2) / 14).toFixed(2);
+            cartridge.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            cartridge.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            cartridge.style.transition = 'transform 0.5s ease';
+        });
+        card.addEventListener('mouseenter', () => { cartridge.style.transition = 'none'; });
+
+        const CDN_BASES = [
+            'https://cdn.emulatorjs.org/stable/data/',
+            'https://cdn.emulatorjs.org/latest/data/'
+        ];
+
+        let watchdogTimer = null;
+
+        function setStatus(msg) {
+            document.getElementById('status-text').textContent = msg;
         }
 
-        .snes-center-tab {
-            position: absolute;
+        function launchEmulator(coreName = 'snes9x', cdnIndex = 0) {
+            clearTimeout(watchdogTimer);
+            document.getElementById('header-bar').style.display = 'none';
+            document.getElementById('game-card').style.display = 'none';
+
+            const container = document.getElementById('game-container');
+            const gameDiv = document.getElementById('game');
+            container.style.display = 'block';
+            gameDiv.innerHTML = '';
+
+            const oldLoader = document.getElementById('ejs-loader-script');
+            if (oldLoader) oldLoader.remove();
+
+            Object.keys(window).forEach((key) => {
+                if (key.startsWith('EJS_')) delete window[key];
+            });
+
+            const romUrl = new URL(ROM_FILE, window.location.href).href;
+            setStatus(`Carregando ROM e núcleo (${coreName})...`);
+
+            window.EJS_player = '#game';
+            window.EJS_core = coreName;
+            window.EJS_gameName = 'Top Gear 2';
+            window.EJS_color = '#e74c3c';
+            window.EJS_startOnLoaded = true;
+            window.EJS_pathtodata = CDN_BASES[cdnIndex] || CDN_BASES[0];
+            window.EJS_gameUrl = romUrl;
+
+            const script = document.createElement('script');
+            script.id = 'ejs-loader-script';
+            script.src = window.EJS_pathtodata + 'loader.js';
+            script.async = true;
+
+            script.onerror = () => {
+                if (cdnIndex + 1 < CDN_BASES.length) {
+                    setStatus('CDN falhou, tentando espelho alternativo...');
+                    launchEmulator(coreName, cdnIndex + 1);
+                } else {
+                    setStatus('Falha ao carregar o EmulatorJS. Verifique o console (F12).');
+                }
+            };
+
+            watchdogTimer = setTimeout(() => {
+                if (!gameDiv.querySelector('canvas')) {
+                    setStatus('Demorou para iniciar. Confira no F12 se Top Gear 2 (USA).sfc retorna 200 OK.');
+                }
+            }, 12000);
+
+            document.body.appendChild(script);
+        }
+
+        document.getElementById('play-btn').addEventListener('click', () => launchEmulator('snes9x', 0));
+        document.getElementById('btn-back').addEventListener('click', () => {
+            clearTimeout(watchdogTimer);
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>
